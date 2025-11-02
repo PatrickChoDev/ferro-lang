@@ -1,7 +1,30 @@
-[package]
-name = "ferro"
-version = "0.1.0"
-edition = "2024"
+[workspace]
+members = [
+    "crates/ferro_parser",
+    "crates/ferro_ir",
+    "crates/ferro_compiler",
+    "crates/ferro_vm",
+    "crates/ferro_cli",
+    "crates/ferro_lsp",
+    "crates/ferro_highlight",
+    "crates/ferro_tools",
+]
+resolver = "2"
 
-[dependencies]
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+description = "Ferro language toolchain workspace"
+keywords = ["ferro", "language", "vm", "compiler"]
+categories = ["compilers", "development-tools", "embedded"]
+
+[workspace.dependencies]
+anyhow = "1"
 clap = { version = "4.5.51", features = ["derive"] }
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "sync", "io-std"] }
+walkdir = "2"

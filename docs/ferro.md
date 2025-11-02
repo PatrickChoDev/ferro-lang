@@ -89,7 +89,20 @@ fn read_async(path: str) -> Future[Result[str, str]] {
         return Ok(b.to_str())
     }
 }
+
+Parameter types can be inferred when omitted, making quick scripting ergonomics closer to dynamic languages:
+
 ```
+fn greet(name, count: int) {
+    print(name, count)
+}
+
+fn greet(name: str, count: int) {
+    print(name, count)
+}
+```
+
+Both definitions are valid; add explicit annotations where you need tighter contracts or documentation.
 
 	•	async { ... } creates a future.
 	•	await suspends until completion.
@@ -315,4 +328,3 @@ Goal	Lua-sized, Wren-clear, Erlang-safe, Rust-fast
 In one sentence:
 
 Ferro is a small, embeddable systems language that unifies structured concurrency, deterministic modules, and typed async I/O — designed to be embedded like Lua, orchestrate like Erlang, and scale like Go, all within a minimal runtime footprint.
-

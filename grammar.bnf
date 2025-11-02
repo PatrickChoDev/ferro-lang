@@ -1,0 +1,286 @@
+(* Ferro Language Grammar - ISO EBNF *)
+
+source-file =
+    { top-level-item } ;
+
+top-level-item =
+      module-declaration
+    | import-declaration
+    | declaration
+    | statement ;
+
+module-declaration =
+    "module" , module-path , [ version-spec ] , module-body ;
+
+module-path =
+    identifier , { "." , identifier } ;
+
+version-spec =
+    "v" , string-literal ;
+
+module-body =
+    "{" , { module-item } , "}" ;
+
+module-item =
+      import-declaration
+    | export-declaration
+    | declaration
+    | statement ;
+
+import-declaration =
+    "import" , module-path , [ version-spec ] , terminator ;
+
+export-declaration =
+    "export" , export-item , terminator ;
+
+export-item =
+      "fn" , identifier , "=" , qualified-name
+    | "struct" , identifier
+    | "class" , identifier
+    | "actor" , identifier
+    | identifier ;
+
+declaration =
+      struct-declaration
+    | class-declaration
+    | actor-declaration
+    | function-declaration
+    | ffi-declaration ;
+
+struct-declaration =
+    "struct" , identifier , struct-body ;
+
+struct-body =
+    "{" , { struct-field , [ separator ] } , "}" ;
+
+struct-field =
+    identifier , ":" , type ;
+
+class-declaration =
+    "class" , identifier , class-body ;
+
+class-body =
+    "{" , { class-member } , "}" ;
+
+class-member =
+      field-declaration
+    | function-declaration ;
+
+field-declaration =
+    "var" , identifier , ":" , type , [ "=" , expression ] , terminator ;
+
+actor-declaration =
+    "actor" , identifier , actor-body ;
+
+actor-body =
+    "{" , { actor-member } , "}" ;
+
+actor-member =
+      field-declaration
+    | function-declaration ;
+
+function-declaration =
+    "fn" , identifier , parameter-list , [ "->" , type ] , block ;
+
+ffi-declaration =
+    "@ffi" , "fn" , identifier , parameter-list , [ "->" , type ] , terminator ;
+
+parameter-list =
+    "(" , [ parameter , { "," , parameter } ] , ")" ;
+
+parameter =
+    identifier , [ ":" , type ] ;
+
+block =
+    "{" , { statement | declaration } , "}" ;
+
+statement =
+      block
+    | variable-binding
+    | assignment
+    | if-statement
+    | for-statement
+    | match-statement
+    | try-catch-statement
+    | return-statement
+    | spawn-statement
+    | expression-statement ;
+
+variable-binding =
+    "let" , identifier , [ ":" , type ] , "=" , expression , terminator ;
+
+assignment =
+    assignable , assignment-operator , expression , terminator ;
+
+assignable =
+    identifier , { member-access | index-access } ;
+
+assignment-operator =
+      "=" | "+=" | "-=" | "*=" | "/=" | "%=" ;
+
+if-statement =
+    "if" , expression , block , { "else" , "if" , expression , block } , [ "else" , block ] ;
+
+for-statement =
+    "for" , pattern , "in" , expression , block ;
+
+match-statement =
+    "match" , expression , "{" , match-arm , { separator , match-arm } , [ separator ] , "}" ;
+
+match-arm =
+    pattern , "=>" , ( block | expression ) ;
+
+try-catch-statement =
+    "try" , block , "catch" , pattern , block ;
+
+return-statement =
+    "return" , [ expression ] , terminator ;
+
+spawn-statement =
+    "spawn" , expression , terminator ;
+
+expression-statement =
+    expression , terminator ;
+
+expression =
+    assignment-expression ;
+
+assignment-expression =
+    conditional-expression , [ assignment-operator , assignment-expression ] ;
+
+conditional-expression =
+    logical-or-expression , [ "?" , expression , ":" , expression ] ;
+
+logical-or-expression =
+    logical-and-expression , { "or" , logical-and-expression } ;
+
+logical-and-expression =
+    equality-expression , { "and" , equality-expression } ;
+
+equality-expression =
+    comparison-expression , { ( "==" | "!=" ) , comparison-expression } ;
+
+comparison-expression =
+    additive-expression , { ( "<" | "<=" | ">" | ">=" ) , additive-expression } ;
+
+additive-expression =
+    multiplicative-expression , { ( "+" | "-" ) , multiplicative-expression } ;
+
+multiplicative-expression =
+    unary-expression , { ( "*" | "/" | "%" ) , unary-expression } ;
+
+unary-expression =
+      ( "-" | "!" | "await" ) , unary-expression
+    | postfix-expression ;
+
+postfix-expression =
+    primary-expression , { postfix-operator } ;
+
+postfix-operator =
+      call-expression
+    | index-access
+    | member-access
+    | "?" ;
+
+call-expression =
+    "(" , [ argument , { "," , argument } ] , ")" ;
+
+argument =
+    expression ;
+
+index-access =
+    "[" , expression , "]" ;
+
+member-access =
+    "." , identifier ;
+
+primary-expression =
+      literal
+    | identifier
+    | "(" , expression , ")"
+    | list-literal
+    | async-expression ;
+
+qualified-name =
+    identifier , { "." , identifier } ;
+
+async-expression =
+    "async" , block ;
+
+list-literal =
+    "[" , [ expression , { "," , expression } ] , [ "," ] , "]" ;
+
+pattern =
+      "_" 
+    | literal
+    | identifier , [ "(" , [ pattern , { "," , pattern } ] , ")" ] ;
+
+type =
+      simple-type
+    | generic-type ;
+
+simple-type =
+    qualified-name ;
+
+generic-type =
+    simple-type , "[" , type , { "," , type } , "]" ;
+
+literal =
+      integer-literal
+    | float-literal
+    | string-literal
+    | boolean-literal ;
+
+integer-literal =
+    digit , { digit } ;
+
+float-literal =
+    digit , { digit } , "." , digit , { digit } , [ exponent-part ] ;
+
+exponent-part =
+    ( "e" | "E" ) , [ "+" | "-" ] , digit , { digit } ;
+
+string-literal =
+    "\"" , { string-character } , "\"" ;
+
+string-character =
+      character - "\""
+    | escape-sequence ;
+
+boolean-literal =
+    "true" | "false" ;
+
+identifier =
+    identifier-start , { identifier-continue } ;
+
+identifier-start =
+    letter | "_" ;
+
+identifier-continue =
+    letter | digit | "_" ;
+
+terminator =
+    [ ";" ] ;
+(* Implicit line breaks act as terminators and are handled by the lexer. *)
+
+separator =
+    "," ;
+
+letter =
+    "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M"
+  | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z"
+  | "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m"
+  | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z" ;
+
+digit =
+    "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+
+character =
+    ? any Unicode scalar value ? ;
+
+escape-sequence =
+      "\\" , ( "\"" | "\\" | "n" | "r" | "t" | "0" )
+    | "\\u{" , hex-digit , { hex-digit } , "}" ;
+
+hex-digit =
+    digit | "a" | "b" | "c" | "d" | "e" | "f" | "A" | "B" | "C" | "D" | "E" | "F" ;

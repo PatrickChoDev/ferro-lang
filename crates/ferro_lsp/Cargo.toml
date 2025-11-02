@@ -1,0 +1,20 @@
+[package]
+name = "ferro_lsp"
+version.workspace = true
+edition.workspace = true
+description = "Language server for the Ferro programming language"
+license.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+ferro_parser = { path = "../ferro_parser" }
+ferro_compiler = { path = "../ferro_compiler" }
+ferro_ir = { path = "../ferro_ir" }
+ferro_tools = { path = "../ferro_tools" }
+tokio = { workspace = true }
+tower-lsp = "0.20"
+env_logger = "0.11"

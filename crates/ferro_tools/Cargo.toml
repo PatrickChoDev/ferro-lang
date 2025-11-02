@@ -1,0 +1,12 @@
+[package]
+name = "ferro_tools"
+version.workspace = true
+edition.workspace = true
+description = "Shared utilities, diagnostics, and infrastructure for Ferro"
+license.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }

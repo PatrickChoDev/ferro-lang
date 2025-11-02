@@ -1,0 +1,15 @@
+[package]
+name = "ferro_vm"
+version.workspace = true
+edition.workspace = true
+description = "Runtime virtual machine and actor scheduler for Ferro"
+license.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+ferro_ir = { path = "../ferro_ir" }
+ferro_tools = { path = "../ferro_tools" }
+tokio = { workspace = true }

@@ -1,0 +1,12 @@
+[package]
+name = "ferro_ir"
+version.workspace = true
+edition.workspace = true
+description = "Intermediate representations and type systems for Ferro"
+license.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+ferro_tools = { path = "../ferro_tools" }

@@ -1,0 +1,18 @@
+fn some_func() {
+  let x = 2
+  return 0
+}
+
+fn some_param(x, y) {
+  let x = 2
+  let y = x
+  return x
+}
+
+fn typed_return(x,y,z) -> int {
+  let x = 2
+  const n = 3
+  some_func()
+}
+
+let x = some_func()

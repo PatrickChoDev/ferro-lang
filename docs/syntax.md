@@ -30,6 +30,22 @@ fn add(a: Vec2, b: Vec2) -> Vec2 {
     return Vec2(a.x + b.x, a.y + b.y)
 }
 
+The compiler can infer parameter types when they are omitted. The following definitions are equivalent:
+
+```
+fn greet(name, count: int) {
+    print(name)
+}
+
+fn greet(name: str, count: int) {
+    print(name)
+}
+```
+
+Inferred parameters behave like an unannotated `auto` binding: the compiler records the slot but marks it as `Unknown` until downstream passes infer the type from usage.
+
+Type annotations remain optional on a per-parameter basis; add them when you want to constrain inference or improve readability.
+
 2.2 Classes — Stateful Logic
 
 class defines heap-allocated reference types used for encapsulating behavior and mutable state.
@@ -412,4 +428,3 @@ It can serve as:
 Ferro is the missing bridge between scripting and systems.
 A tiny language with actors, async I/O, typed errors, versioned modules, and native FFI —
 designed to live inside bigger systems and orchestrate them with deterministic concurrency.
-

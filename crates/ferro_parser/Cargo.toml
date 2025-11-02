@@ -1,0 +1,13 @@
+[package]
+name = "ferro_parser"
+version.workspace = true
+edition.workspace = true
+description = "Ferro language lexer, parser, and AST definitions"
+license.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+ferro_tools = { path = "../ferro_tools" }

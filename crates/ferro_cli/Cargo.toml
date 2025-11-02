@@ -1,0 +1,17 @@
+[package]
+name = "ferro_cli"
+version.workspace = true
+edition.workspace = true
+description = "Command-line tooling for the Ferro language"
+license.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true }
+log = { workspace = true }
+ferro_compiler = { path = "../ferro_compiler" }
+ferro_vm = { path = "../ferro_vm" }
+ferro_parser = { path = "../ferro_parser" }
+ferro_tools = { path = "../ferro_tools" }
+tokio = { workspace = true }
+walkdir = { workspace = true }

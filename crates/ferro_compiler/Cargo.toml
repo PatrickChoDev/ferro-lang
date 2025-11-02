@@ -1,0 +1,15 @@
+[package]
+name = "ferro_compiler"
+version.workspace = true
+edition.workspace = true
+description = "Ferro compiler frontend, semantic analysis, and bytecode lowering"
+license.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+ferro_parser = { path = "../ferro_parser" }
+ferro_ir = { path = "../ferro_ir" }
+ferro_tools = { path = "../ferro_tools" }
